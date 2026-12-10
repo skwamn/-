@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приглашение на свидание · Якутск</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- СБРОС И БАЗА ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rose: #e8456b;
+      --rose-deep: #c72c53;
+      --rose-soft: #f7a1b5;
+      --blush: #fce4ec;
+      --cream: #fff5f7;
+      --wine: #8e1f3f;
+      --text: #3d1f2b;
+      --text-soft: #7a4a5a;
+      --white: #ffffff;
+      --shadow: 0 12px 40px rgba(199, 44, 83, 0.15);
+      --shadow-soft: 0 6px 24px rgba(199, 44, 83, 0.10);
+      --radius: 24px;
+      --radius-sm: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, #fff0f4 0%, #fce4ec 45%, #fbd6e0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(232, 69, 107, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(247, 161, 181, 0.12) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.25; }
+
+    /* ---------- ШАПКА ---------- */
+    .hero {
+      text-align: center;
+      padding: 48px 12px 32px;
+    }
+    .hero__badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 69, 107, 0.2);
+      color: var(--rose-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .hero__title {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--wine);
+      margin-bottom: 14px;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero__sub {
+      font-size: clamp(1rem, 2.6vw, 1.15rem);
+      color: var(--text-soft);
+      max-width: 520px;
+      margin: 0 auto 10px;
+    }
+    .hero__weather {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      background: rgba(255,255,255,0.65);
+      border-radius: 100px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    .hero__weather span { font-size: 1.15rem; }
+
+    /* ---------- КНОПКИ ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 100px;
+      padding: 16px 34px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+      color: var(--white);
+      box-shadow: 0 8px 26px rgba(199, 44, 83, 0.35);
+    }
+    .btn--primary:hover { box-shadow: 0 12px 34px rgba(199, 44, 83, 0.45); transform: translateY(-2px); }
+    .btn--ghost {
+      background: rgba(255,255,255,0.75);
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(232, 69, 107, 0.3);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn--ghost:hover { background: #fff; transform: translateY(-2px); }
+    .btn--wide { width: 100%; max-width: 360px; }
+
+    .section-title {
+      font-size: clamp(1.4rem, 4vw, 1.85rem);
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    /* ---------- КАРТОЧКИ МЕСТ ---------- */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .place-card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .place-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid transparent;
+      transition: border-color 0.25s;
+      pointer-events: none;
+    }
+    .place-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .place-card.selected { border-color: var(--rose); background: #fff; }
+    .place-card.selected::after { border-color: rgba(232, 69, 107, 0.3); }
+    .place-card__icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .place-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+    .place-card__text {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+    .place-card__check {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .place-card.selected .place-card__check { display: flex; }
+
+    /* ---------- ВЫБОР ДАТЫ И ВРЕМЕНИ ---------- */
+    .datetime-block {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+    }
+    .datetime-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 520px) { .datetime-row { grid-template-columns: 1fr; } }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .field input[type="date"],
+    .field input[type="time"] {
+      width: 100%;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid rgba(232, 69, 107, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .field input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(232, 69, 107, 0.12);
+    }
+
+    /* ---------- БЛОК ШУТКИ ---------- */
+    .joke-block {
+      background: linear-gradient(145deg, #fff 0%, var(--blush) 100%);
+      border-radius: var(--radius);
+      padding: 36px 22px 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .joke-block__heart {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      display: block;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .joke-block h2 {
+      font-size: clamp(1.35rem, 4vw, 1.7rem);
+      color: var(--wine);
+      margin-bottom: 8px;
+    }
+    .joke-block p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .joke-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 60px;
+    }
+    .joke-actions .btn { min-width: 130px; }
+
+    /* Кнопка "Да", которая убегает */
+    #btnYes {
+      position: relative;
+      z-index: 10;
+      transition: left 0.12s ease-out, top 0.12s ease-out, transform 0.15s ease;
+      will-change: left, top;
+    }
+    .joke-actions { position: relative; }
+
+    /* Предупреждение */
+    .warning-box {
+      margin-top: 20px;
+      background: #fff3f5;
+      border: 1.5px solid rgba(232, 69, 107, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      color: var(--wine);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .warning-box.visible { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #btnYesSecond {
+      display: none;
+      margin: 18px auto 0;
+      animation: fadeIn 0.4s ease;
+    }
+    #btnYesSecond.visible { display: inline-flex; }
+
+    /* ---------- РЕЗУЛЬТАТ ---------- */
+    .result-block {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 0.5s ease;
+    }
+    .result-block.visible { display: block; }
+    .result-card {
+      background: linear-gradient(150deg, #ffffff 0%, #fff0f4 100%);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.95);
+    }
+    .result-card h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      color: var(--wine);
+      margin-bottom: 20px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(232, 69, 107, 0.22);
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-row__label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      flex-shrink: 0;
+    }
+    .result-row__value {
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      font-size: 0.98rem;
+    }
+    .result-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* ---------- УТИЛИТЫ ---------- */
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mt-24 { margin-top: 24px; }
+    .mt-16 { margin-top: 16px; }
+
+    /* ---------- АДАПТИВ ---------- */
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 48px; }
+      .hero { padding: 32px 6px 24px; }
+      .place-card { padding: 20px 16px; }
+      .datetime-block { padding: 22px 16px; }
+      .joke-block { padding: 28px 16px 24px; }
+      .btn { padding: 14px 26px; font-size: 0.95rem; }
+      .result-card { padding: 24px 18px; }
+      .result-row { flex-direction: column; gap: 4px; }
+      .result-row__value { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ========== ШАПКА ========== -->
+    <header class="hero">
+      <div class="hero__badge">Якутск · зимняя сказка</div>
+      <h1 class="hero__title">У меня к тебе <em>одно важное дело</em></h1>
+      <p class="hero__sub">Среди морозных узоров и бесконечных снегов я хочу провести один вечер только с тобой. Выбери, куда пойдём — остальное я беру на себя.</p>
+      <div class="hero__weather">
+        <span>❄️</span> За окном −38°C, но рядом с тобой — теплее
+      </div>
+    </header>
+
+    <!-- ========== ЭТАП 1: ВЫБОР МЕСТА ========== -->
+    <section id="stagePlaces" class="text-center">
+      <button class="btn btn--primary" id="btnChooseDate" type="button">
+        💌 Выбрать свидание
+      </button>
+    </section>
+
+    <!-- ========== СПИСОК МЕСТ (скрыт) ========== -->
+    <section id="placesSection" class="hidden mt-24">
+      <h2 class="section-title">Куда отправимся?</h2>
+      <p class="section-desc">Все варианты — тёплые, уютные и проверенные. Выбери тот, что откликается.</p>
+
+      <div class="places-grid" id="placesGrid">
+        <!-- Карточки генерируются JS -->
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn--primary btn--wide" id="btnConfirmPlace" type="button" disabled style="opacity:.5;">
+          Дальше →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== ЭТАП 2: ДАТА И ВРЕМЯ ========== -->
+    <section id="datetimeSection" class="hidden mt-24">
+      <div class="datetime-block">
+        <h2 class="section-title">Когда встречаемся?</h2>
+        <p class="section-desc">Выбери день и время — я забронирую всё заранее.</p>
+        <div class="datetime-row">
+          <div class="field">
+            <label for="dateInput">Дата</label>
+            <input type="date" id="dateInput" min="">
+          </div>
+          <div class="field">
+            <label for="timeInput">Время</label>
+            <input type="time" id="timeInput" value="18:30">
+          </div>
+        </div>
+        <div class="text-center mt-24">
+          <button class="btn btn--primary btn--wide" id="btnConfirmDateTime" type="button">
+            Зафиксировать ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЭТАП 3: ШУТКА ========== -->
+    <section id="jokeSection" class="hidden mt-24">
+      <div class="joke-block">
+        <span class="joke-block__heart">💖</span>
+        <h2>Уверена, что пойдёшь?</h2>
+        <p>Ну что, солнышко, ты точно придёшь?</p>
+        <div class="joke-actions" id="jokeActions">
+          <button class="btn btn--primary" id="btnYes" type="button">Да</button>
+          <button class="btn btn--ghost" id="btnNo" type="button">Нет</button>
+        </div>
+        <div class="warning-box" id="warningBox">
+          Солнышко, как так то :( <br>Нажми <strong>ДА</strong>
+        </div>
+        <button class="btn btn--primary btn--wide" id="btnYesSecond" type="button" style="margin-top:18px;">
+          Да, конечно! 💕
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== РЕЗУЛЬТАТ ========== -->
+    <section id="resultSection" class="result-block">
+      <div class="result-card">
+        <h3>🎉 Всё готово! Наше свидание утверждено</h3>
+        <div class="result-row">
+          <span class="result-row__label">Место</span>
+          <span class="result-row__value" id="resultPlace">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-row__label">Дата</span>
+          <span class="result-row__value" id="resultDate">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-row__label">Время</span>
+          <span class="result-row__value" id="resultTime">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-row__label">Адрес</span>
+          <span class="result-row__value" id="resultAddress">—</span>
+        </div>
+        <p class="result-footer">Я уже предвкушаю этот вечер. До встречи! ❄️❤️</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===================== ДАННЫЕ =====================
+    const PLACES = [
+      {
+        id: 'saidor',
+        icon: '⛸️',
+        title: 'Ледовый парк «Сайдар»',
+        text: 'Каток на озере Сайсары, горячий чай и сверкающий лёд. Идеально для тех, кто не боится мороза и любит активные прогулки.',
+        address: 'озеро Сайсары, Якутск'
+      },
+      {
+        id: 'mechtateli',
+        icon: '🍷',
+        title: 'Бар «Мечтатели»',
+        text: 'Уютный бар на Аммосова с приглушённым светом, вкусными коктейлями и атмосферой, в которой время замедляется.',
+        address: 'ул. Аммосова, 6'
+      },
+      {
+        id: 'avrora',
+        icon: '🕯️',
+        title: 'Ресторан «Аврора»',
+        text: 'Роскошный интерьер, исторический флёр и вид на центр города. Для вечера, когда хочется праздника для глаз и души.',
+        address: 'пр. Ленина, 8'
+      },
+      {
+        id: 'tygyn',
+        icon: '🍲',
+        title: 'Ресторан «Тыгын Дархан»',
+        text: 'Национальная якутская кухня в самом сердце города. Согревающие блюда и аутентичная атмосфера — то, что нужно в −40°C.',
+        address: 'ул. Аммосова, 9'
+      },
+      {
+        id: 'zoom',
+        icon: '🎬',
+        title: 'Кинотеатр «ZOOM»',
+        text: 'Кино повышенной комфортности: мягкие кресла, вкусная еда и возможность просто раствориться в моменте рядом друг с другом.',
+        address: 'ТРК «Туймаада», Якутск'
+      }
+    ];
+
+    // ===================== СОСТОЯНИЕ =====================
+    let selectedPlace = null;
+    let chosenPlace = null;
+    let chosenDate = '';
+    let chosenTime = '';
+
+    // ===================== ЭЛЕМЕНТЫ =====================
+    const $ = (sel) => document.querySelector(sel);
+
+    const stagePlaces = $('#stagePlaces');
+    const btnChooseDate = $('#btnChooseDate');
+    const placesSection = $('#placesSection');
+    const placesGrid = $('#placesGrid');
+    const btnConfirmPlace = $('#btnConfirmPlace');
+
+    const datetimeSection = $('#datetimeSection');
+    const dateInput = $('#dateInput');
+    const timeInput = $('#timeInput');
+    const btnConfirmDateTime = $('#btnConfirmDateTime');
+
+    const jokeSection = $('#jokeSection');
+    const jokeActions = $('#jokeActions');
+    const btnYes = $('#btnYes');
+    const btnNo = $('#btnNo');
+    const warningBox = $('#warningBox');
+    const btnYesSecond = $('#btnYesSecond');
+
+    const resultSection = $('#resultSection');
+    const resultPlace = $('#resultPlace');
+    const resultDate = $('#resultDate');
+    const resultTime = $('#resultTime');
+    const resultAddress = $('#resultAddress');
+
+    // ===================== ИНИЦИАЛИЗАЦИЯ =====================
+    function init() {
+      // Минимальная дата — сегодня
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+      renderPlaces();
+      attachEvents();
+      setupRunawayButton();
+    }
+
+    // ===================== РЕНДЕР КАРТОЧЕК =====================
+    function renderPlaces() {
+      placesGrid.innerHTML = '';
+      PLACES.forEach((place) => {
+        const card = document.createElement('div');
+        card.className = 'place-card';
+        card.dataset.id = place.id;
+        card.innerHTML = `
+          <span class="place-card__icon">${place.icon}</span>
+          <h3 class="place-card__title">${place.title}</h3>
+          <p class="place-card__text">${place.text}</p>
+          <span class="place-card__check">✓</span>
+        `;
+        card.addEventListener('click', () => selectPlace(place.id));
+        placesGrid.appendChild(card);
+      });
+    }
+
+    // ===================== ВЫБОР МЕСТА =====================
+    function selectPlace(id) {
+      selectedPlace = id;
+      document.querySelectorAll('.place-card').forEach((c) => {
+        c.classList.toggle('selected', c.dataset.id === id);
+      });
+      btnConfirmPlace.disabled = false;
+      btnConfirmPlace.style.opacity = '1';
+    }
+
+    // ===================== СОБЫТИЯ =====================
+    function attachEvents() {
+      // 1. Показать места
+      btnChooseDate.addEventListener('click', () => {
+        stagePlaces.classList.add('hidden');
+        placesSection.classList.remove('hidden');
+        placesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 2. Подтвердить место -> показать дату/время
+      btnConfirmPlace.addEventListener('click', () => {
+        if (!selectedPlace) return;
+        chosenPlace = PLACES.find((p) => p.id === selectedPlace);
+        placesSection.classList.add('hidden');
+        datetimeSection.classList.remove('hidden');
+        datetimeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 3. Подтвердить дату/время -> показать шутку
+      btnConfirmDateTime.addEventListener('click', () => {
+        chosenDate = dateInput.value;
+        chosenTime = timeInput.value;
+
+        if (!chosenDate || !chosenTime) {
+          alert('Пожалуйста, выбери дату и время 💕');
+          return;
+        }
+
+        datetimeSection.classList.add('hidden');
+        jokeSection.classList.remove('hidden');
+        jokeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 4. "Нет" -> предупреждение и вторая кнопка "Да"
+      btnNo.addEventListener('click', (e) => {
+        e.preventDefault();
+        warningBox.classList.add('visible');
+        btnYesSecond.classList.add('visible');
+        // Прячем первую кнопку "Да" и "Нет", чтобы не мешали
+        btnYes.style.display = 'none';
+        btnNo.style.display = 'none';
+        warningBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // 5. Вторая кнопка "Да" -> результат
+      btnYesSecond.addEventListener('click', showResult);
+
+      // 6. Первая кнопка "Да" (если получится нажать) -> результат
+      btnYes.addEventListener('click', showResult);
+    }
+
+    // ===================== УБЕГАЮЩАЯ КНОПКА =====================
+    function setupRunawayButton() {
+      // Эффект "убегания" при наведении курсора (десктоп)
+      btnYes.addEventListener('mouseenter', () => {
+        // Если кнопка уже спрятана — не двигаем
+        if (btnYes.style.display === 'none') return;
+        moveButtonAway();
+      });
+
+      // Для тач-устройств: при касании тоже немного сдвигаем
+      btnYes.addEventListener('touchstart', (e) => {
+        if (btnYes.style.display === 'none') return;
+        // Даём возможность "поймать", но сдвигаем не всегда, чтобы не было невозможно
+        if (Math.random() > 0.6) {
+          e.preventDefault();
+          moveButtonAway();
+        }
+      }, { passive: false });
+    }
+
+    function moveButtonAway() {
+      const parent = jokeActions;
+      const parentRect = parent.getBoundingClientRect();
+      const btnRect = btnYes.getBoundingClientRect();
+
+      // Доступное пространство внутри родителя (с отступами)
+      const maxX = Math.max(0, parentRect.width - btnRect.width - 8);
+      const maxY = Math.max(0, parentRect.height - btnRect.height - 8);
+
+      // Случайное смещение, но не слишком далеко, чтобы кнопка не улетела за пределы экрана
+      const randX = Math.random() * maxX;
+      const randY = Math.random() * Math.max(0, maxY);
+
+      // Устанавливаем position: absolute внутри jokeActions
+      btnYes.style.position = 'absolute';
+      btnYes.style.left = randX + 'px';
+      btnYes.style.top = randY + 'px';
+    }
+
+    // ===================== РЕЗУЛЬТАТ =====================
+    function showResult() {
+      // Скрываем всё лишнее
+      jokeSection.classList.add('hidden');
+      resultSection.classList.add('visible');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Заполняем данные
+      resultPlace.textContent = chosenPlace ? chosenPlace.title : '—';
+      resultAddress.textContent = chosenPlace ? chosenPlace.address : '—';
+
+      // Красиво форматируем дату
+      if (chosenDate) {
+        const d = new Date(chosenDate + 'T' + (chosenTime || '12:00'));
+        const options = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
+        resultDate.textContent = d.toLocaleDateString('ru-RU', options);
+      } else {
+        resultDate.textContent = '—';
+      }
+
+      resultTime.textContent = chosenTime || '—';
+    }
+
+    // ===================== ЗАПУСК =====================
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
